@@ -166,18 +166,15 @@ body {
   border-top: 1px solid var(--color-accent-soft);
 }
 
+/* Mobile: all six links shown at once in a 3 x 2 grid.
+   Nothing is hidden or scrolled off-screen. */
 .site-nav__list {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.25rem;
   margin: 0;
   padding: 0 0 0.25rem;
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none; /* keeps the row tidy on small screens */
-}
-
-.site-nav__list::-webkit-scrollbar {
-  display: none;
 }
 
 .site-nav__list a {
@@ -189,7 +186,9 @@ body {
   font-size: 0.95rem;
   font-weight: var(--font-weight-body);
   text-decoration: none;
-  white-space: nowrap;
+  justify-content: center;
+  text-align: center;
+  white-space: normal; /* long Urdu labels may wrap inside their grid cell */
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s ease;
 }
@@ -210,7 +209,7 @@ body {
 /* ---------- 5. Page sections (empty placeholders for later modules) ---------- */
 main section {
   /* Keeps anchor jumps clear of the sticky header */
-  scroll-margin-top: 8.5rem;
+  scroll-margin-top: 11rem; /* two-row nav makes the mobile header taller */
   min-height: 30vh;
 }
 
@@ -238,9 +237,14 @@ main section:nth-child(even) {
   }
 
   .site-nav__list {
+    display: flex;
+    gap: 0.25rem;
     justify-content: center;
-    overflow: visible;
     padding: 0;
+  }
+
+  .site-nav__list a {
+    white-space: nowrap;
   }
 
   .lang-switch {
