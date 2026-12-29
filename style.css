@@ -1,0 +1,253 @@
+/* =========================================================
+   A & A Wedding Website: M0 Foundation
+   Colour palette confirmed by Waqas
+   The variables in the :root block below are the official
+   style guide for all future modules.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Colours */
+  --color-background:   #F8F5E9; /* Ivory: page and header background */
+  --color-main:         #A8B89A; /* Soft green: main colour, section bands, button fill */
+  --color-accent:       #A8803A; /* Dark gold: meaningful gold (logo frame, nav hover). 3.3:1 on ivory */
+  --color-accent-light: #B08A3E; /* Light gold: decorative only (header rule). Never carries meaning */
+  --color-text:         #2D332B; /* Dark charcoal: all body and heading text */
+
+  /* Fonts */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-urdu:    'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+
+  /* Font weights */
+  --font-weight-heading:  600;
+  --font-weight-body:     400;
+  --font-weight-semibold: 600;
+
+  /* Derived (tints of the palette colours, used for borders and overlays) */
+  --color-accent-soft: rgba(176, 138, 62, 0.35);  /* light gold at 35%, decorative only */
+  --color-text-soft:   rgba(45, 51, 43, 0.08);    /* charcoal at 8% */
+
+  /* Layout */
+  --header-max-width: 72rem;
+  --radius-pill: 999px;
+  --focus-ring: 2px solid var(--color-text);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Urdu: switch the whole page to the Nastaliq face. Inheritance carries this
+   to every element that does not set its own font family. */
+:lang(ur) {
+  font-family: var(--font-urdu);
+  line-height: 1.9;
+}
+
+/* Honour users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- 3. Skip link ---------- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0.5rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-main);
+  color: var(--color-text);
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-inline-start: 0.5rem;
+}
+
+/* ---------- 4. Sticky header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-accent-light);
+  box-shadow: 0 1px 0 var(--color-text-soft);
+}
+
+/* Mobile first: logo and language switch share row one,
+   the link row sits underneath and scrolls sideways if needed. */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: var(--header-max-width);
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+}
+
+/* Logo: A & A monogram */
+.logo {
+  order: 1;
+  display: inline-flex;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+}
+
+.logo__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.9rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-heading);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.logo__amp {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
+/* Urdu / English switch */
+.lang-switch {
+  order: 2;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-main);
+  color: var(--color-text);
+  font-family: inherit; /* follows the page language */
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch:hover {
+  background-color: var(--color-text);
+  color: var(--color-background);
+}
+
+/* Navigation links */
+.site-nav {
+  order: 3;
+  width: 100%;
+  border-top: 1px solid var(--color-accent-soft);
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none; /* keeps the row tidy on small screens */
+}
+
+.site-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav__list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-body);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.site-nav__list a:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+/* Visible keyboard focus on every control */
+.logo:focus-visible,
+.lang-switch:focus-visible,
+.site-nav__list a:focus-visible,
+.skip-link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------- 5. Page sections (empty placeholders for later modules) ---------- */
+main section {
+  /* Keeps anchor jumps clear of the sticky header */
+  scroll-margin-top: 8.5rem;
+  min-height: 30vh;
+}
+
+main section:nth-child(even) {
+  background-color: var(--color-main);
+}
+
+/* ---------- 6. Tablet and up ---------- */
+@media (min-width: 48rem) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    padding: 0.85rem 2rem;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .site-nav {
+    order: 2;
+    flex: 1;
+    width: auto;
+    border-top: none;
+  }
+
+  .site-nav__list {
+    justify-content: center;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .lang-switch {
+    order: 3;
+  }
+
+  main section {
+    scroll-margin-top: 6rem;
+  }
+}

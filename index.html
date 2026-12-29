@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wedding website of A & A.">
+  <title>A &amp; A Wedding</title>
+
+  <!-- Approved M0 fonts: Cormorant Garamond 600, Inter 400/600, Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main" data-en="Skip to content" data-ur="مواد تک جائیں">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <a class="logo" href="#home" aria-label="A and A, back to top">
+        <span class="logo__mark" aria-hidden="true">
+          <span>A</span><span class="logo__amp">&amp;</span><span>A</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="site-nav__list">
+          <li><a href="#home"    data-en="Home"    data-ur="ہوم">Home</a></li>
+          <li><a href="#events"  data-en="Events"  data-ur="تقریبات">Events</a></li>
+          <li><a href="#venue"   data-en="Venue"   data-ur="مقام">Venue</a></li>
+          <li><a href="#rsvp"    data-en="RSVP"    data-ur="آر ایس وی پی">RSVP</a></li>
+          <li><a href="#gallery" data-en="Gallery" data-ur="گیلری">Gallery</a></li>
+          <li><a href="#faq"     data-en="FAQ"     data-ur="سوالات">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="lang-switch" id="lang-switch" lang="ur">اردو</button>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home"    aria-label="Home"></section>
+    <section id="events"  aria-label="Events"></section>
+    <section id="venue"   aria-label="Venue"></section>
+    <section id="rsvp"    aria-label="RSVP"></section>
+    <section id="gallery" aria-label="Gallery"></section>
+    <section id="faq"     aria-label="FAQ"></section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('lang-switch');
+      var translatable = document.querySelectorAll('[data-en][data-ur]');
+
+      function setLanguage(lang) {
+        var isUrdu = lang === 'ur';
+
+        root.lang = lang;
+        root.dir = isUrdu ? 'rtl' : 'ltr';
+
+        for (var i = 0; i < translatable.length; i++) {
+          var el = translatable[i];
+          el.textContent = isUrdu ? el.getAttribute('data-ur') : el.getAttribute('data-en');
+        }
+
+        // The button shows the language it will switch to.
+        button.textContent = isUrdu ? 'English' : 'اردو';
+        button.lang = isUrdu ? 'en' : 'ur';
+      }
+
+      button.addEventListener('click', function () {
+        setLanguage(root.lang === 'ur' ? 'en' : 'ur');
+      });
+    })();
+  </script>
+
+</body>
+</html>
