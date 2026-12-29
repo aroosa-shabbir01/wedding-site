@@ -1,7 +1,6 @@
 # wedding-site
 My wedding website project 
-Learning Git and GitHub through my wedding website project.
-Testing my first Git branch!
+A & A Wedding Website is a simple and elegant wedding website where guests can find event details, venue information and RSVP.
 
 ## Colours
 
