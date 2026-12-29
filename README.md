@@ -16,4 +16,4 @@ The CSS variables at the top of `style.css` are the official style guide for all
 | `--color-accent-soft` | Light gold at 35% | Decorative only: nav divider line |
 | `--color-text-soft` | Charcoal at 8% | Subtle header shadow |
 
-Text must always use `--color-text` on `--color-background` or `--color-main`. Do not put text in gold.
+Text must always use `--color-text` on `--color-background` or `--color-main`. The only gold text is the "&" in the logo, which uses `--color-accent`. Do not use gold for any other text.
