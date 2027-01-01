@@ -8,25 +8,32 @@
 /* ---------- 1. Design tokens ---------- */
 :root {
   /* Colours */
-  --color-background:   #F8F5E9; /* Ivory: page and header background */
-  --color-main:         #A8B89A; /* Soft green: main colour, section bands, button fill */
-  --color-accent:       #A8803A; /* Dark gold: meaningful gold (logo frame, nav hover). 3.3:1 on ivory */
-  --color-accent-light: #B08A3E; /* Light gold: decorative only (header rule). Never carries meaning */
-  --color-text:         #2D332B; /* Dark charcoal: all body and heading text */
+  --color-background: #F8F5E9;
+  /* Ivory: page and header background */
+  --color-main: #A8B89A;
+  /* Soft green: main colour, section bands, button fill */
+  --color-accent: #A8803A;
+  /* Dark gold: meaningful gold (logo frame, nav hover). 3.3:1 on ivory */
+  --color-accent-light: #B08A3E;
+  /* Light gold: decorative only (header rule). Never carries meaning */
+  --color-text: #2D332B;
+  /* Dark charcoal: all body and heading text */
 
   /* Fonts */
   --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-urdu:    'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
 
   /* Font weights */
-  --font-weight-heading:  600;
-  --font-weight-body:     400;
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
   --font-weight-semibold: 600;
 
   /* Derived (tints of the palette colours, used for borders and overlays) */
-  --color-accent-soft: rgba(176, 138, 62, 0.35);  /* light gold at 35%, decorative only */
-  --color-text-soft:   rgba(45, 51, 43, 0.08);    /* charcoal at 8% */
+  --color-accent-soft: rgba(176, 138, 62, 0.35);
+  /* light gold at 35%, decorative only */
+  --color-text-soft: rgba(45, 51, 43, 0.08);
+  /* charcoal at 8% */
 
   /* Layout */
   --header-max-width: 72rem;
@@ -147,7 +154,8 @@ body {
   border-radius: var(--radius-pill);
   background-color: var(--color-main);
   color: var(--color-text);
-  font-family: inherit; /* follows the page language */
+  font-family: inherit;
+  /* follows the page language */
   font-size: 0.95rem;
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
@@ -188,7 +196,8 @@ body {
   text-decoration: none;
   justify-content: center;
   text-align: center;
-  white-space: normal; /* long Urdu labels may wrap inside their grid cell */
+  white-space: normal;
+  /* long Urdu labels may wrap inside their grid cell */
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s ease;
 }
@@ -209,7 +218,8 @@ body {
 /* ---------- 5. Page sections (empty placeholders for later modules) ---------- */
 main section {
   /* Keeps anchor jumps clear of the sticky header */
-  scroll-margin-top: 11rem; /* two-row nav makes the mobile header taller */
+  scroll-margin-top: 11rem;
+  /* two-row nav makes the mobile header taller */
   min-height: 30vh;
 }
 
@@ -254,4 +264,51 @@ main section:nth-child(even) {
   main section {
     scroll-margin-top: 6rem;
   }
+}
+
+/* ---------- 7. M1 Hero section ---------- */
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: var(--color-background);
+}
+
+.hero__content {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.hero__eyebrow {
+  font-size: 0.95rem;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+}
+
+.hero__names {
+  margin: 1rem 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-text);
+}
+
+.hero__date {
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero__photo {
+  min-height: 220px;
+  max-width: 550px;
+  margin: 2rem auto 0;
+  background-color: var(--color-main);
+  border: 1px solid var(--color-accent);
+  border-radius: 0.5rem;
 }

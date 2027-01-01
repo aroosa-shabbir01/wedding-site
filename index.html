@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +10,13 @@
   <!-- Approved M0 fonts: Cormorant Garamond 600, Inter 400/600, Noto Nastaliq Urdu -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&family=Noto+Nastaliq+Urdu&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <a class="skip-link" href="#main" data-en="Skip to content" data-ur="مواد تک جائیں">Skip to content</a>
@@ -28,12 +32,12 @@
 
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="site-nav__list">
-          <li><a href="#home"    data-en="Home"    data-ur="ہوم">Home</a></li>
-          <li><a href="#events"  data-en="Events"  data-ur="تقریبات">Events</a></li>
-          <li><a href="#venue"   data-en="Venue"   data-ur="مقام">Venue</a></li>
-          <li><a href="#rsvp"    data-en="RSVP"    data-ur="آر ایس وی پی">RSVP</a></li>
+          <li><a href="#home" data-en="Home" data-ur="ہوم">Home</a></li>
+          <li><a href="#events" data-en="Events" data-ur="تقریبات">Events</a></li>
+          <li><a href="#venue" data-en="Venue" data-ur="مقام">Venue</a></li>
+          <li><a href="#rsvp" data-en="RSVP" data-ur="آر ایس وی پی">RSVP</a></li>
           <li><a href="#gallery" data-en="Gallery" data-ur="گیلری">Gallery</a></li>
-          <li><a href="#faq"     data-en="FAQ"     data-ur="سوالات">FAQ</a></li>
+          <li><a href="#faq" data-en="FAQ" data-ur="سوالات">FAQ</a></li>
         </ul>
       </nav>
 
@@ -43,12 +47,31 @@
   </header>
 
   <main id="main">
-    <section id="home"    aria-label="Home"></section>
-    <section id="events"  aria-label="Events"></section>
-    <section id="venue"   aria-label="Venue"></section>
-    <section id="rsvp"    aria-label="RSVP"></section>
+    <section id="home" class="hero" aria-label="Home">
+      <div class="hero__content">
+
+        <p class="hero__eyebrow">
+          Together with their families
+        </p>
+
+        <h1 class="hero__names">
+          A &AMP; A
+        </h1>
+
+        <P CLASS="hero__date">
+          [DATE]
+        </P>
+
+        <div class="hero__photo">
+          <!--Main wedding photo: waiting for Waqas's confirmation-->
+        </div>
+      </div>
+    </section>
+    <section id="events" aria-label="Events"></section>
+    <section id="venue" aria-label="Venue"></section>
+    <section id="rsvp" aria-label="RSVP"></section>
     <section id="gallery" aria-label="Gallery"></section>
-    <section id="faq"     aria-label="FAQ"></section>
+    <section id="faq" aria-label="FAQ"></section>
   </main>
 
   <script>
@@ -80,4 +103,5 @@
   </script>
 
 </body>
+
 </html>
